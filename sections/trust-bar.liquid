@@ -1,0 +1,161 @@
+<div id="trust-bar-{{ section.id }}" class="trust-bar" dir="rtl">
+  <div class="trust-bar__inner">
+    {%- for block in section.blocks -%}
+      <div class="trust-bar__item" {{ block.shopify_attributes }}>
+        <span class="trust-bar__icon" aria-hidden="true">
+          {%- case block.settings.icon -%}
+            {%- when 'shipping' -%}
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <rect x="1" y="3" width="15" height="11" rx="1" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M16 8h4l3 4v3h-7V8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="5.5" cy="17.5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="18.5" cy="17.5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            {%- when 'returns' -%}
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="M1 4v6h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3.51 15a9 9 0 1 0 .49-4.87L1 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            {%- when 'natural' -%}
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="M17 8C8 10 5.9 16.17 3.82 19.97" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3.82 19.97C5.9 16.17 8 10 17 8c0 0-4 4-2 9-2 0-7-4-9-9 5-2 9 2 9 2-5-5-11-2-14 10z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20 3c0 0-6 2-8 8 0 0 5-3 8-8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            {%- when 'support' -%}
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+          {%- endcase -%}
+        </span>
+        {%- if block.settings.text != blank -%}
+          <span class="trust-bar__text">{{ block.settings.text | escape }}</span>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<style>
+  #trust-bar-{{ section.id }} {
+    background-color: var(--color-accent, #C4956A);
+    direction: rtl;
+  }
+
+  #trust-bar-{{ section.id }} .trust-bar__inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 48px;
+  }
+
+  #trust-bar-{{ section.id }} .trust-bar__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    text-align: right;
+  }
+
+  #trust-bar-{{ section.id }} .trust-bar__icon {
+    flex-shrink: 0;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+  }
+
+  #trust-bar-{{ section.id }} .trust-bar__text {
+    font-family: 'Plus Jakarta Sans', 'Heebo', 'Assistant', sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.4;
+  }
+
+  @media screen and (max-width: 749px) {
+    #trust-bar-{{ section.id }} .trust-bar__inner {
+      grid-template-columns: repeat(2, 1fr);
+      padding: 20px 16px;
+    }
+
+    #trust-bar-{{ section.id }} .trust-bar__item {
+      padding: 12px 8px;
+      flex-direction: column;
+      text-align: center;
+      gap: 8px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Trust Bar",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "shipping", "label": "Shipping" },
+            { "value": "returns", "label": "Returns" },
+            { "value": "natural", "label": "Natural / Leaf" },
+            { "value": "support", "label": "Customer Support" }
+          ],
+          "default": "shipping"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "פריט אמון"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Bar — Default",
+      "blocks": [
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "shipping",
+            "text": "משלוח חינם מ-399 ₪"
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "returns",
+            "text": "עד 14 יום החזרה"
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "natural",
+            "text": "מוצרים טבעיים"
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "support",
+            "text": "שירות לקוחות אנושי"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

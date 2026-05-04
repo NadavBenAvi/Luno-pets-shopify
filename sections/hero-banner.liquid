@@ -1,0 +1,195 @@
+<div id="hero-banner-{{ section.id }}" class="hero-banner" dir="rtl">
+  <div
+    class="hero-banner__media{% if section.settings.image == blank %} hero-banner__media--placeholder{% endif %}"
+    {%- if section.settings.image != blank -%}
+      style="background-image: url('{{ section.settings.image | image_url: width: 1920 }}')"
+    {%- endif -%}
+  >
+    {%- if section.settings.image == blank -%}
+      <div class="hero-banner__placeholder-svg">
+        {{- 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' -}}
+      </div>
+    {%- endif -%}
+
+    <div class="hero-banner__overlay"></div>
+
+    <div class="hero-banner__content">
+      {%- if section.settings.heading != blank -%}
+        <h1 class="hero-banner__heading">{{ section.settings.heading | escape }}</h1>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="hero-banner__subheading">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.cta_label != blank -%}
+        <a
+          href="{{ section.settings.cta_url | default: '/collections/all' }}"
+          class="hero-banner__cta"
+        >
+          {{- section.settings.cta_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  #hero-banner-{{ section.id }} {
+    background-color: var(--color-bg-primary, #FAF7F2);
+    direction: rtl;
+  }
+
+  #hero-banner-{{ section.id }} .hero-banner__media {
+    position: relative;
+    min-height: 80vh;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  #hero-banner-{{ section.id }} .hero-banner__media--placeholder {
+    background-color: var(--color-bg-secondary, #F0EBE3);
+  }
+
+  #hero-banner-{{ section.id }} .hero-banner__placeholder-svg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  #hero-banner-{{ section.id }} .hero-banner__placeholder-svg .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #hero-banner-{{ section.id }} .hero-banner__overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }});
+    pointer-events: none;
+  }
+
+  #hero-banner-{{ section.id }} .hero-banner__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 80px 48px;
+    text-align: right;
+  }
+
+  #hero-banner-{{ section.id }} .hero-banner__heading {
+    font-family: 'Plus Jakarta Sans', 'Heebo', 'Assistant', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 600;
+    color: var(--color-text-primary, #1C1C1A);
+    line-height: 1.2;
+    margin: 0 0 16px;
+    max-width: 640px;
+    margin-right: 0;
+    margin-left: auto;
+  }
+
+  #hero-banner-{{ section.id }} .hero-banner__subheading {
+    font-family: 'Plus Jakarta Sans', 'Heebo', 'Assistant', sans-serif;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    font-weight: 400;
+    color: var(--color-text-primary, #1C1C1A);
+    line-height: 1.7;
+    margin: 0 0 32px;
+    max-width: 480px;
+    margin-right: 0;
+    margin-left: auto;
+  }
+
+  #hero-banner-{{ section.id }} .hero-banner__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-accent, #C4956A);
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', 'Heebo', 'Assistant', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 4px;
+    min-height: 44px;
+    transition: background 0.2s ease;
+  }
+
+  #hero-banner-{{ section.id }} .hero-banner__cta:hover {
+    background: var(--color-accent-dark, #8B7355);
+  }
+
+  @media screen and (max-width: 749px) {
+    #hero-banner-{{ section.id }} .hero-banner__overlay {
+      display: block;
+    }
+
+    #hero-banner-{{ section.id }} .hero-banner__heading,
+    #hero-banner-{{ section.id }} .hero-banner__subheading {
+      color: #ffffff;
+    }
+
+    #hero-banner-{{ section.id }} .hero-banner__content {
+      padding: 48px 20px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Headline",
+      "default": "כי הם מגיעים את הטוב ביותר"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheadline",
+      "default": "מוצרים טבעיים פרימיום לכלב המבוגר שלך"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA URL"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA Label",
+      "default": "לקנייה עכשיו"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Mobile Overlay Opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero — Default"
+    }
+  ]
+}
+{% endschema %}
